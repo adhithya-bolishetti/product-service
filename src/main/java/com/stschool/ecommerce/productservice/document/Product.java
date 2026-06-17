@@ -1,0 +1,27 @@
+package com.stschool.ecommerce.productservice.document;
+
+import com.stschool.ecommerce.productservice.enums.Category;
+import com.stschool.ecommerce.productservice.enums.Status;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@Document(collection = "products")
+public class Product {
+    @Id
+    private String id;
+    private String name;
+    private double maxRetailPrice;
+    private float discountPercentage;
+    private Category category;
+    private String company;
+    private Status status;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+}
